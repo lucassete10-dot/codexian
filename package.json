@@ -28,6 +28,6 @@
     "knowledge-management"
   ],
   "devDependencies": {
-    "esbuild": "0.25.6"
+    "esbuild": "0.28.1"
   }
 }
