@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible Codexian problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for helping improve Codexian. Remove private vault content and credentials before submitting.
+  - type: input
+    id: version
+    attributes:
+      label: Codexian version
+      placeholder: 0.4.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Obsidian version, and Codex CLI version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open…
+        2. Select…
+        3. Observe…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and logs
+      description: Include screenshots or console errors when useful.
+    validations:
+      required: true

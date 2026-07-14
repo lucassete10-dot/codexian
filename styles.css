@@ -1,0 +1,1227 @@
+/*
+ * Codexian chat UI follows Claudian's MIT-licensed layout and interaction model.
+ * The visual change is intentionally limited to the purple brand token.
+ */
+
+.codexian-container {
+  --claudian-brand: #7c5cff;
+  --claudian-brand-rgb: 124, 92, 255;
+  --claudian-error: #dc3545;
+  --claudian-error-rgb: 220, 53, 69;
+  --text-accent: var(--claudian-brand);
+  --interactive-accent: var(--claudian-brand);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 !important;
+  overflow: hidden;
+  color: var(--text-normal);
+  background: var(--background-primary);
+  font-family: var(--font-text);
+}
+
+/* Claudian may be enabled at the same time and loads its own brand token later.
+   Keep Codexian's palette scoped to the element carrying both class names. */
+.claudian-container.codexian-container {
+  --claudian-brand: #7c5cff !important;
+  --claudian-brand-rgb: 124, 92, 255 !important;
+  --text-accent: #7c5cff !important;
+  --interactive-accent: #7c5cff !important;
+}
+
+.codexian-container button {
+  font-family: inherit;
+}
+
+/* Header */
+.claudian-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 0 12px 12px;
+}
+
+.claudian-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.claudian-title-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.claudian-logo {
+  display: flex;
+  align-items: center;
+  color: var(--text-normal);
+}
+
+.codexian-logo {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  justify-content: center;
+  color: var(--claudian-brand);
+}
+
+.codexian-logo svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  stroke: none;
+  fill: currentColor;
+}
+
+.workspace-ribbon .clickable-icon[aria-label="打开 Codexian"] svg {
+  width: 20px;
+  height: 20px;
+  stroke: none;
+  fill: currentColor;
+}
+
+/* Messages */
+.claudian-messages-wrapper {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.claudian-messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 0;
+  overflow-y: auto;
+}
+
+.claudian-messages-focusable:focus {
+  outline: none;
+}
+
+.claudian-message {
+  max-width: 95%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.claudian-message-user {
+  position: relative;
+  align-self: flex-end;
+  border-end-end-radius: 4px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.claudian-message-user ::selection {
+  color: inherit;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.claudian-message-assistant {
+  align-self: stretch;
+  width: 100%;
+  max-width: 100%;
+  border-end-start-radius: 4px;
+  background: transparent;
+  text-align: start;
+}
+
+.claudian-message-content {
+  line-height: 1.5;
+  user-select: text;
+  -webkit-user-select: text;
+  unicode-bidi: plaintext;
+  white-space: pre-wrap;
+}
+
+.claudian-message-assistant .claudian-message-content,
+.claudian-message-assistant .claudian-text-block {
+  white-space: normal;
+}
+
+.claudian-message-content p {
+  margin: 0 0 8px;
+}
+
+.claudian-message-content p:last-child {
+  margin-bottom: 0;
+}
+
+.claudian-message-content ul,
+.claudian-message-content ol {
+  margin: 8px 0;
+  padding-inline-start: 20px;
+}
+
+.claudian-message-content table {
+  width: 100%;
+  margin: 8px 0;
+  border-collapse: collapse;
+}
+
+.claudian-message-content th,
+.claudian-message-content td {
+  padding: 6px 10px;
+  border: 1px solid var(--background-modifier-border);
+  text-align: start;
+}
+
+.claudian-message-content th {
+  background: var(--background-secondary);
+  font-weight: 600;
+}
+
+.claudian-text-block {
+  position: relative;
+  margin: 0;
+}
+
+.claudian-text-copy-btn {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  color: var(--text-faint);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.claudian-text-copy-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.claudian-text-block:hover .claudian-text-copy-btn {
+  opacity: 1;
+}
+
+.claudian-text-copy-btn:hover {
+  color: var(--text-normal);
+}
+
+.claudian-user-msg-actions {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: -20px;
+  display: flex;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.claudian-message-user:hover .claudian-user-msg-actions {
+  opacity: 1;
+}
+
+.codexian-message-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--text-faint);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.codexian-message-action:hover {
+  color: var(--text-normal);
+}
+
+.codexian-message-action svg {
+  width: 16px;
+  height: 16px;
+}
+
+.claudian-response-footer {
+  margin-top: 8px;
+}
+
+.claudian-baked-duration {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.claudian-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.claudian-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.claudian-messages::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--background-modifier-border);
+}
+
+/* Thought blocks */
+.claudian-thinking {
+  padding: 4px 0;
+  color: var(--claudian-brand);
+  font-style: italic;
+  text-align: start;
+  animation: codexian-thinking-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes codexian-thinking-pulse {
+  50% { opacity: 0.55; }
+}
+
+.claudian-thinking-block {
+  margin: 8px 0;
+}
+
+.claudian-thinking-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  overflow: hidden;
+  cursor: pointer;
+  list-style: none;
+}
+
+.claudian-thinking-header::-webkit-details-marker {
+  display: none;
+}
+
+.codexian-static-thought .claudian-thinking-header {
+  cursor: default;
+}
+
+.claudian-thinking-label {
+  flex: 1;
+  color: var(--claudian-brand);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.claudian-thinking-content {
+  max-height: 400px;
+  margin-inline-start: 7px;
+  padding: 4px 0;
+  padding-inline-start: 24px;
+  overflow-y: auto;
+  color: var(--text-muted);
+  border-inline-start: 2px solid var(--background-modifier-border);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.claudian-thinking-content p {
+  margin: 0 0 8px;
+}
+
+.claudian-thinking-content p:last-child {
+  margin-bottom: 0;
+}
+
+.codexian-thinking-entry + .codexian-thinking-entry {
+  margin-top: 8px;
+}
+
+.claudian-text-block + .claudian-tool-call,
+.claudian-tool-call + .claudian-text-block,
+.claudian-thinking-block + .claudian-tool-call,
+.claudian-tool-call + .claudian-thinking-block {
+  margin-top: 8px;
+}
+
+/* Tool calls */
+.claudian-tool-call {
+  margin: 8px 0;
+}
+
+.claudian-tool-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  overflow: hidden;
+  cursor: pointer;
+  list-style: none;
+}
+
+.claudian-tool-header::-webkit-details-marker {
+  display: none;
+}
+
+.claudian-tool-header:hover {
+  opacity: 0.85;
+}
+
+.claudian-tool-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  color: var(--text-accent);
+}
+
+.claudian-tool-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.claudian-tool-name {
+  flex-shrink: 0;
+  color: var(--text-normal);
+  font-family: var(--font-monospace);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.claudian-tool-status {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin-left: auto;
+}
+
+.claudian-tool-status svg {
+  width: 14px;
+  height: 14px;
+}
+
+.claudian-tool-status.status-running {
+  color: var(--text-accent);
+  animation: codexian-spin 1s linear infinite;
+}
+
+.claudian-tool-status.status-completed {
+  color: var(--color-green);
+}
+
+.claudian-tool-status.status-error {
+  color: var(--color-red);
+}
+
+@keyframes codexian-spin {
+  to { transform: rotate(360deg); }
+}
+
+.claudian-tool-content {
+  margin-inline-start: 7px;
+  padding: 4px 0;
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--background-modifier-border);
+}
+
+.codexian-tool-detail {
+  max-height: 220px;
+  margin: 0;
+  padding: 2px 0 4px;
+  overflow: auto;
+  color: var(--text-muted);
+  border: 0;
+  background: transparent;
+  font-family: var(--font-monospace);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Navigation sidebar */
+.claudian-nav-sidebar {
+  position: absolute;
+  z-index: 100;
+  top: 50%;
+  right: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 0.2s ease;
+}
+
+.claudian-nav-sidebar.visible {
+  opacity: 0.15;
+  pointer-events: auto;
+}
+
+.claudian-nav-sidebar.visible:hover {
+  opacity: 1;
+}
+
+.claudian-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--text-muted);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 16px;
+  background: var(--background-primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.claudian-nav-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-secondary);
+  transform: scale(1.05);
+}
+
+.claudian-nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.claudian-nav-btn-top {
+  margin-bottom: 4px;
+}
+
+.claudian-nav-btn-bottom {
+  margin-top: 4px;
+}
+
+/* Input area */
+.claudian-input-footer {
+  position: relative;
+  flex-shrink: 0;
+  padding: 6px 12px 12px;
+}
+
+.claudian-input-container {
+  position: relative;
+  padding: 0;
+}
+
+.claudian-input-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 0;
+  padding: 0 0 6px;
+}
+
+.claudian-input-nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+}
+
+.claudian-input-nav-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  margin-inline-start: auto;
+}
+
+.claudian-input-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--text-faint);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.claudian-input-nav-btn:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.claudian-input-nav-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.claudian-new-tab-btn svg {
+  width: 16.8px;
+  height: 16.8px;
+}
+
+.claudian-input-wrapper {
+  --claudian-input-wrapper-border-color: var(--background-modifier-border);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 140px;
+  border: 1px solid var(--claudian-input-wrapper-border-color);
+  border-radius: 6px;
+  background: var(--background-primary);
+  box-shadow: none;
+}
+
+.claudian-input-wrapper textarea.claudian-input {
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 60px;
+  max-height: none;
+  padding: 8px 10px 10px;
+  resize: none;
+  overflow-y: auto;
+  color: var(--text-normal);
+  border: 0;
+  border-radius: 6px;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  unicode-bidi: plaintext;
+}
+
+.claudian-input-wrapper textarea.claudian-input:hover,
+.claudian-input-wrapper textarea.claudian-input:focus {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.claudian-input-wrapper textarea.claudian-input::placeholder {
+  color: var(--text-muted);
+}
+
+.claudian-input-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-shrink: 0;
+  min-width: 0;
+  padding: 4px 6px 6px;
+}
+
+.codexian-toolbar-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.claudian-model-selector {
+  position: relative;
+}
+
+.claudian-model-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  color: var(--claudian-brand);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.claudian-model-label {
+  max-width: 150px;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.claudian-thinking-selector,
+.claudian-thinking-gears {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.claudian-thinking-label-text {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.claudian-thinking-gears {
+  position: relative;
+  border-radius: 4px;
+}
+
+.claudian-thinking-current {
+  padding: 3px 8px;
+  color: var(--claudian-brand);
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.claudian-model-btn:hover,
+.claudian-thinking-current:hover,
+.codexian-attach-btn:hover {
+  background: var(--background-modifier-hover);
+}
+
+.codexian-usage-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 8px;
+  color: var(--claudian-brand);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.codexian-usage-ring {
+  --codexian-usage: 0deg;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--claudian-brand) var(--codexian-usage),
+    var(--background-modifier-border) 0
+  );
+}
+
+.codexian-usage-ring::after {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--background-primary);
+  content: "";
+}
+
+.codexian-attach-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 8px;
+  padding: 0;
+  color: var(--text-faint);
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.codexian-attach-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.codexian-chat-reference-tray {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 10px 0;
+}
+
+.codexian-chat-reference-tray[hidden] {
+  display: none;
+}
+
+.codexian-chat-reference-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 6px;
+  color: var(--claudian-brand);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.codexian-chat-reference-icon {
+  display: flex;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.codexian-chat-reference-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.codexian-chat-reference-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.codexian-container button.codexian-chat-reference-remove {
+  appearance: none !important;
+  display: flex !important;
+  width: 18px !important;
+  height: 18px !important;
+  min-height: 0 !important;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  color: var(--text-faint) !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.codexian-chat-reference-remove:hover {
+  color: var(--claudian-brand) !important;
+}
+
+.codexian-chat-ref-btn {
+  margin-left: 4px;
+}
+
+.codexian-chat-file-input {
+  display: none !important;
+}
+
+.codexian-attach-btn.has-attachments {
+  color: var(--claudian-brand);
+}
+
+.codexian-attach-btn.has-attachments::after {
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  display: grid;
+  place-items: center;
+  min-width: 12px;
+  height: 12px;
+  padding: 0 2px;
+  color: white;
+  border-radius: 6px;
+  background: var(--claudian-brand);
+  content: attr(data-count);
+  font-size: 8px;
+}
+
+.claudian-permission-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 0 8px 0 12px;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.claudian-permission-label {
+  min-width: 28px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.claudian-toggle-switch {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--background-modifier-border);
+  transition: background 0.2s ease;
+}
+
+.claudian-toggle-switch::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  content: "";
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.claudian-toggle-switch.active {
+  background: rgba(var(--claudian-brand-rgb), 0.3);
+}
+
+.claudian-toggle-switch.active::after {
+  background: var(--claudian-brand);
+  transform: translateX(14px);
+}
+
+.codexian-send-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: white;
+  border: 0;
+  border-radius: 5px;
+  background: var(--claudian-brand);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.codexian-send-button[hidden] {
+  display: none !important;
+}
+
+.codexian-send-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.codexian-send-button:hover {
+  background: color-mix(in srgb, var(--claudian-brand) 86%, black);
+}
+
+/* Compact drop-up menus */
+.codexian-popover {
+  position: absolute;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  min-width: 120px;
+  max-width: min(300px, calc(100% - 24px));
+  max-height: min(420px, 60vh);
+  padding: 4px;
+  overflow-y: auto;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+  background: var(--background-secondary);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.codexian-option {
+  padding: 4px 8px;
+  overflow: hidden;
+  color: var(--text-muted);
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 12px;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.codexian-option:hover {
+  color: var(--claudian-brand);
+  background: rgba(var(--claudian-brand-rgb), 0.09);
+}
+
+.codexian-option.selected {
+  color: var(--claudian-brand);
+  background: rgba(var(--claudian-brand-rgb), 0.15);
+  font-weight: 500;
+}
+
+.codexian-container button.claudian-model-btn,
+.codexian-container button.claudian-model-btn .claudian-model-label,
+.codexian-container button.claudian-thinking-current {
+  color: var(--claudian-brand) !important;
+}
+
+.codexian-history-menu {
+  width: min(320px, calc(100% - 24px));
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.codexian-history-header {
+  padding: 8px 12px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.codexian-history-list {
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+.codexian-history-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  transition: background 0.15s ease;
+}
+
+.codexian-history-item:last-child {
+  border-bottom: 0;
+}
+
+.codexian-history-item:hover {
+  background: rgba(var(--claudian-brand-rgb), 0.09);
+}
+
+.codexian-history-item.is-active {
+  background: rgba(var(--claudian-brand-rgb), 0.15);
+  border-inline-start: 2px solid var(--claudian-brand);
+  padding-inline-start: 10px;
+  box-shadow: none;
+}
+
+.codexian-history-icon {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: var(--text-muted);
+}
+
+.codexian-history-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.codexian-history-item.is-active .codexian-history-icon,
+.codexian-history-item.is-active .codexian-history-title {
+  color: var(--claudian-brand);
+  font-weight: 500;
+}
+
+.codexian-history-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  color: var(--text-normal);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.codexian-history-title {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.codexian-history-time {
+  margin-top: 2px;
+  color: var(--text-faint);
+  font-size: 11px;
+}
+
+.codexian-history-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  margin-inline-start: 8px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.codexian-history-item:hover .codexian-history-actions {
+  opacity: 1;
+}
+
+.codexian-history-item:focus-within .codexian-history-actions {
+  opacity: 1;
+}
+
+.codexian-history-action {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--text-faint);
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.codexian-history-action:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.codexian-history-action svg {
+  width: 13px;
+  height: 13px;
+}
+
+.codexian-modal-input {
+  width: 100%;
+}
+
+.codexian-chat-reference-help {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  line-height: 1.5;
+}
+
+.codexian-chat-reference-paste-input {
+  width: 100%;
+  min-height: 180px;
+  resize: vertical;
+  font-family: var(--font-text);
+  line-height: 1.5;
+}
+
+.codexian-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.vaultmate-settings-note {
+  margin-top: 22px;
+  padding: 12px 14px;
+  color: var(--text-muted);
+  border-left: 3px solid #7c5cff;
+  border-radius: 6px;
+  background: var(--background-secondary);
+  font-size: var(--font-ui-small);
+  line-height: 1.6;
+}
+
+/* Obsidian applies raised button chrome globally. Claudian's composer controls
+   are deliberately text/icon controls, so keep them completely frameless. */
+.codexian-container button.claudian-input-nav-btn,
+.codexian-container button.claudian-model-btn,
+.codexian-container button.claudian-thinking-current,
+.codexian-container button.codexian-attach-btn,
+.codexian-container button.claudian-permission-toggle {
+  appearance: none !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+.codexian-container button.codexian-history-action {
+  appearance: none !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.codexian-option:focus-visible,
+.codexian-history-main:focus-visible {
+  outline: 1px solid rgba(var(--claudian-brand-rgb), 0.55);
+  outline-offset: -1px;
+}
+
+.codexian-container button.claudian-input-nav-btn:hover,
+.codexian-container button.claudian-input-nav-btn:focus,
+.codexian-container button.claudian-input-nav-btn:active,
+.codexian-container button.claudian-model-btn:hover,
+.codexian-container button.claudian-model-btn:focus,
+.codexian-container button.claudian-model-btn:active,
+.codexian-container button.claudian-thinking-current:hover,
+.codexian-container button.claudian-thinking-current:focus,
+.codexian-container button.claudian-thinking-current:active,
+.codexian-container button.codexian-attach-btn:hover,
+.codexian-container button.codexian-attach-btn:focus,
+.codexian-container button.codexian-attach-btn:active,
+.codexian-container button.claudian-permission-toggle:hover,
+.codexian-container button.claudian-permission-toggle:focus,
+.codexian-container button.claudian-permission-toggle:active {
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.codexian-container .claudian-input-nav-btn,
+.codexian-container .claudian-model-btn,
+.codexian-container .claudian-thinking-label-text,
+.codexian-container .claudian-thinking-current,
+.codexian-container .codexian-attach-btn,
+.codexian-container .claudian-permission-label {
+  color: var(--claudian-brand) !important;
+}
+
+.codexian-container .claudian-input-nav-btn:hover,
+.codexian-container .claudian-model-btn:hover,
+.codexian-container .claudian-thinking-current:hover,
+.codexian-container .codexian-attach-btn:hover,
+.codexian-container .claudian-permission-toggle:hover {
+  opacity: 0.72;
+}
+
+@media (max-width: 480px) {
+  .claudian-model-label {
+    max-width: 96px;
+  }
+
+  .codexian-usage-meter {
+    gap: 4px;
+    margin-left: 4px;
+  }
+
+  .codexian-attach-btn {
+    margin-left: 4px;
+  }
+
+  .claudian-permission-toggle {
+    padding-left: 6px;
+  }
+}

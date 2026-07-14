@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+
+# Local Obsidian workspace and plugin state
+.obsidian/
+data.json
+
+# Local build or test artifacts
+dist/
+coverage/
+_qa-*

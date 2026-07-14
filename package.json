@@ -1,0 +1,33 @@
+{
+  "name": "codexian-obsidian",
+  "version": "0.4.1",
+  "private": true,
+  "description": "A purple, Claudian-inspired Codex workspace inside Obsidian.",
+  "license": "MIT",
+  "author": "lucassete10-dot",
+  "main": "main.js",
+  "scripts": {
+    "build": "esbuild source-main.js --bundle --platform=node --format=cjs --external:obsidian --outfile=main.js",
+    "check": "node --check source-main.js && node --check claudian-view.js && node --check chatgpt-import.js && node --check main.js",
+    "verify": "npm run check && npm run build && git diff --exit-code -- main.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucassete10-dot/codexian.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lucassete10-dot/codexian/issues"
+  },
+  "homepage": "https://github.com/lucassete10-dot/codexian#readme",
+  "keywords": [
+    "obsidian",
+    "codex",
+    "openai",
+    "ai",
+    "plugin",
+    "knowledge-management"
+  ],
+  "devDependencies": {
+    "esbuild": "0.25.6"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "codexian",
+  "name": "Codexian",
+  "version": "0.4.1",
+  "minAppVersion": "1.8.9",
+  "description": "A purple, local-first Codex workspace inside Obsidian.",
+  "author": "lucassete10-dot",
+  "authorUrl": "https://github.com/lucassete10-dot",
+  "isDesktopOnly": true
+}
